@@ -22,7 +22,7 @@
   "codeLabel": { "message": "Code $CODE$", "placeholders": {"code": {"content": "$1"}} },
   "noField": { "message": "No code field on this page. The code was copied: paste it with Ctrl+V." },
   "emptyTitle": { "message": "No recent codes" },
-  "emptyText": { "message": "As soon as an email contains a code, it shows up here for 30 minutes. Outlook, Yahoo, iCloud…: keep your inbox open in a tab." },
+  "emptyText": { "message": "They show up here as soon as an email arrives." },
   "authTitle": { "message": "No inbox found" },
   "authText": { "message": "Sign in to Gmail in this browser, or open your Outlook, Yahoo, iCloud… inbox in a tab." },
   "authAction": { "message": "Open Gmail" },
@@ -37,6 +37,5 @@
   "hintShortcut": { "message": "fills the latest code into the focused field" },
   "hintChoose": { "message": "Set a keyboard shortcut" },
   "hintFirefox": { "message": "Keyboard shortcut: about:addons → gear icon → Manage Extension Shortcuts." },
-  "cardNone": { "message": "No code received in the last 10 minutes." },
-  "sources": { "message": "Reading" }
+  "cardNone": { "message": "No code received in the last 10 minutes." }
 }

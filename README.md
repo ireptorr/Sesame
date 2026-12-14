@@ -1,157 +1,229 @@
 <p align="center">
-  <img src="icons/logo.svg" width="88" alt="">
+  <img src="icons/logo.svg" width="96" alt="Sesame logo">
 </p>
 
 <h1 align="center">Sesame</h1>
 
 <p align="center">
-  Verification codes from your inbox, filled into the right field for you.<br>
-  Like on iPhone, but in Chrome, Edge, Brave and Firefox.
+  <b>Verification codes from your inbox, filled in for you.</b><br>
+  The iPhone's "code from Mail" trick, for Chrome, Edge, Brave and Firefox.
 </p>
 
-<p align="center"><a href="README.fr.md">Version française</a></p>
-
 <p align="center">
-  <img src="docs/card-offer.png" width="640" alt="On a page asking for a 6-digit code, Sesame shows a ticket at the bottom with the code and a Fill button">
+  <img src="https://img.shields.io/badge/Chrome-1A1A19?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome">
+  <img src="https://img.shields.io/badge/Edge-1A1A19?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Edge">
+  <img src="https://img.shields.io/badge/Brave-1A1A19?style=for-the-badge&logo=brave&logoColor=white" alt="Brave">
+  <img src="https://img.shields.io/badge/Firefox-1A1A19?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Manifest-V3-B83C27?style=flat-square" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/dependencies-0-B83C27?style=flat-square" alt="No dependencies">
+  <img src="https://img.shields.io/badge/size-75_KB-B83C27?style=flat-square" alt="75 KB">
+  <img src="https://img.shields.io/badge/license-MIT-B83C27?style=flat-square" alt="MIT license">
 </p>
 
-A site emails you a code: no more switching to your inbox, finding the email, copying and coming back.
-Sesame spots the code field on the page, waits for the email and puts the code in.
-It never submits the form for you.
-
-- **Works with most inboxes**: Gmail, Outlook, Yahoo, iCloud, Proton and more (see below).
-- **Every account at once**: all the Gmail accounts you're signed in to are read, nothing to pick.
-- **No account, no API key**: it uses the sessions already open in your browser.
-- **Nothing leaves your browser**: no server, no analytics, no dependencies. About 75 KB of plain JavaScript.
+<p align="center">
+  <a href="#-install">Install</a> ·
+  <a href="#-supported-inboxes">Inboxes</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-privacy">Privacy</a> ·
+  <a href="#-faq">FAQ</a> ·
+  <a href="README.fr.md">🇫🇷 Français</a>
+</p>
 
 <p align="center">
-  <img src="docs/popup-en-light.png" width="300" alt="Sesame window in light theme: the latest code on a ticket, older codes below, and the inboxes being read">
+  <img src="docs/demo.png" width="560" alt="Animation: a site asks for a 6-digit code, the email arrives, Sesame fills in the six boxes and a ticket slides in saying Filled">
+</p>
+
+---
+
+## ✨ Why Sesame
+
+<table>
+  <tr>
+    <td width="50%">⚡ <b>Hands-free</b><br>The code lands in the field by itself. No tab switching, no copy and paste.</td>
+    <td width="50%">📬 <b>Most inboxes</b><br>Gmail, Outlook, Yahoo, iCloud, Proton and a dozen more.</td>
+  </tr>
+  <tr>
+    <td>👥 <b>Every account</b><br>All your Gmail accounts are read at once. Nothing to set up.</td>
+    <td>🔒 <b>Private</b><br>No server, no tracking. Nothing leaves your browser.</td>
+  </tr>
+  <tr>
+    <td>🧩 <b>Any code field</b><br>Single box, 6 split boxes, React apps, payment iframes.</td>
+    <td>🌗 <b>Light and dark</b><br>Follows your system theme, in English or French.</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/popup-en-light.png" width="300" alt="Sesame window in light theme: the latest code on a ticket, with older codes below">
   &nbsp;&nbsp;
   <img src="docs/popup-en-dark.png" width="300" alt="The same window in dark theme">
 </p>
 
-## Supported inboxes
+## 🚀 Install
 
-| Inbox | How it's read |
-|---|---|
-| **Gmail** (every signed-in account) | Directly, even with no Gmail tab open |
-| **Outlook / Hotmail / Microsoft 365**, **Yahoo Mail**, **AOL**, **iCloud Mail**, **Proton Mail** | From your inbox tab |
-| **Zoho**, **Fastmail**, **Tuta**, **GMX**, **WEB.DE**, **mail.com**, **Yandex**, **Infomaniak**, **OVHcloud** | From your inbox tab |
-| **Orange**, **SFR**, **Free**, **La Poste**, **Bbox** | From your inbox tab |
+Sesame isn't on the extension stores yet: it installs from this repository in about a minute.
 
-Gmail offers a feed the extension can read with your existing session. The others don't, so Sesame
-reads the message list of your inbox when it's open in a tab: keep it open (a pinned tab is perfect)
-and new codes are picked up as they arrive. It only reads the list: nothing is clicked, opened or
-marked as read.
-
-> If your browser puts inactive tabs to sleep, add your inbox to the exceptions:
-> Chrome → Settings → Performance → *Always keep these sites active*;
-> Edge → Settings → System and performance → *Never put these sites to sleep*.
-
-## Install
-
-Sesame isn't on the extension stores (yet), so you install it from this repository.
-
-**1. Get the folder**
-
-Click **Code → Download ZIP** at the top of this page and unzip it somewhere it can stay (the browser
-loads the extension from that folder: delete or move it and the extension goes away). Or:
+**1. Download** — click **Code → Download ZIP** at the top of this page and unzip it somewhere it can
+stay (the browser loads the extension from that folder). Or:
 
 ```sh
 git clone https://github.com/ireptorr/Sesame.git
 ```
 
-**2. Add it to your browser**
+**2. Load it in your browser**
 
 <details open>
-<summary><b>Chrome, Edge, Brave</b></summary>
+<summary><img src="https://img.shields.io/badge/Chrome_·_Edge_·_Brave-1A1A19?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome, Edge, Brave" align="center"></summary>
+<br>
 
-1. Open the extensions page:
-   `chrome://extensions` in Chrome, `edge://extensions` in Edge, `brave://extensions` in Brave.
-2. Turn on **Developer mode** (top right; on the left in Edge).
+1. Open `chrome://extensions` (`edge://extensions` in Edge, `brave://extensions` in Brave).
+2. Turn on **Developer mode** (top right, on the left in Edge).
 3. Click **Load unpacked** and pick the folder that contains `manifest.json`.
-4. Pin the icon to the toolbar (puzzle piece → pin).
+4. Pin the icon: 🧩 → 📌.
 
-The browser says the extension can "read and change your data on all websites": that's how it finds
-the code field, whatever the site.
+The browser warns that the extension can "read and change your data on all websites": that's how it
+finds the code field, whatever the site.
 </details>
 
 <details>
-<summary><b>Firefox (121 or later)</b></summary>
+<summary><img src="https://img.shields.io/badge/Firefox_121%2B-1A1A19?style=flat-square&logo=firefoxbrowser&logoColor=white" alt="Firefox 121+" align="center"></summary>
+<br>
 
 1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…** and pick the `manifest.json` file.
-3. Open the extension from the toolbar: if Firefox hasn't granted site access yet, click **Allow access**.
+2. Click **Load Temporary Add-on…** and pick `manifest.json`.
+3. Open the extension: if Firefox hasn't granted site access yet, click **Allow access**.
 
-Firefox removes temporary add-ons when it closes. To keep Sesame installed you need a build signed by
-Mozilla (free upload on [addons.mozilla.org](https://addons.mozilla.org/developers/), as "unlisted" if
-you want to keep it to yourself). Firefox support is the newest part: if something's off, open an issue.
+Temporary add-ons are removed when Firefox closes. To keep it, get a build signed by Mozilla (free,
+on [addons.mozilla.org](https://addons.mozilla.org/developers/), "unlisted" if it's just for you).
+Firefox support is the newest part: if something's off, open an issue.
 </details>
 
-**3. Stay signed in to your inbox** in that browser: Gmail as usual, or your Outlook, Yahoo, iCloud…
-inbox open in a tab. That's it.
+**3. Stay signed in to your inbox** — Gmail as usual, or your Outlook, Yahoo, iCloud… inbox open in a tab. Done 🎉
 
-## Using it
+> [!TIP]
+> Try it: email yourself "Your verification code is 482913" and open the Sesame window.
 
-- **Automatic**: on a page asking for a code, Sesame watches your inboxes for 4 minutes. As soon as
-  the email arrives, the code is filled in and a small ticket confirms it at the bottom of the page.
-- **Ask first**: untick "Fill in automatically" in the extension window. The ticket then offers a
-  **Fill** button, and nothing is filled until you click it.
-- **Extension window**: the latest code and the ones from the last 30 minutes, plus the inboxes being
-  read. One click fills a code into the open page (and copies it too).
-- **Shortcut** `Alt` + `Shift` + `C`: fills the latest code into the focused field. Change it in
-  `chrome://extensions/shortcuts` (or `about:addons` → gear icon → Manage Extension Shortcuts).
-- **Language**: the interface follows your browser's language (English or French).
+## 📬 Supported inboxes
 
-To try it: send yourself an email with the subject "Your verification code" and the text
-"Your code is 482913", then open the extension window.
+**Read directly, no tab needed**
+
+<img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail">
+
+**Read from your open inbox tab**
+
+<img src="https://img.shields.io/badge/Outlook-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white" alt="Outlook">
+<img src="https://img.shields.io/badge/Yahoo_Mail-6001D2?style=for-the-badge&logo=yahoo&logoColor=white" alt="Yahoo Mail">
+<img src="https://img.shields.io/badge/iCloud_Mail-3693F3?style=for-the-badge&logo=icloud&logoColor=white" alt="iCloud Mail">
+<img src="https://img.shields.io/badge/Proton_Mail-6D4AFF?style=for-the-badge&logo=protonmail&logoColor=white" alt="Proton Mail">
+<img src="https://img.shields.io/badge/AOL-31459E?style=for-the-badge&logo=aol&logoColor=white" alt="AOL">
+<img src="https://img.shields.io/badge/Zoho_Mail-E42527?style=for-the-badge&logo=zoho&logoColor=white" alt="Zoho Mail">
+<img src="https://img.shields.io/badge/Fastmail-0067B9?style=for-the-badge&logo=fastmail&logoColor=white" alt="Fastmail">
+<img src="https://img.shields.io/badge/Tuta-850122?style=for-the-badge&logo=tuta&logoColor=white" alt="Tuta">
+<img src="https://img.shields.io/badge/GMX-1C449B?style=for-the-badge" alt="GMX">
+<img src="https://img.shields.io/badge/WEB.DE-FFD800?style=for-the-badge" alt="WEB.DE">
+<img src="https://img.shields.io/badge/mail.com-004788?style=for-the-badge" alt="mail.com">
+<img src="https://img.shields.io/badge/Yandex_Mail-FC3F1D?style=for-the-badge" alt="Yandex Mail">
+<img src="https://img.shields.io/badge/Infomaniak-0098FF?style=for-the-badge" alt="Infomaniak">
+<img src="https://img.shields.io/badge/OVHcloud-123F6D?style=for-the-badge&logo=ovh&logoColor=white" alt="OVHcloud">
+<img src="https://img.shields.io/badge/Orange-FF7900?style=for-the-badge&logo=orange&logoColor=white" alt="Orange">
+<img src="https://img.shields.io/badge/SFR-E2001A?style=for-the-badge" alt="SFR">
+<img src="https://img.shields.io/badge/Free-CD1E25?style=for-the-badge" alt="Free">
+<img src="https://img.shields.io/badge/La_Poste-FFC800?style=for-the-badge" alt="La Poste">
+<img src="https://img.shields.io/badge/Bbox-0055A4?style=for-the-badge" alt="Bbox">
+
+Gmail offers a feed Sesame can read with your existing session. The others don't, so Sesame reads the
+message list of your inbox while it's open in a tab. Keep it open (a 📌 pinned tab is perfect) and new
+codes are picked up as they arrive.
+
+> [!NOTE]
+> If your browser puts inactive tabs to sleep, add your inbox to the exceptions:
+> Chrome → Settings → Performance → *Always keep these sites active*;
+> Edge → Settings → System and performance → *Never put these sites to sleep*.
+
+## 🎛️ Using it
+
+| | |
+|---|---|
+| 🤖 **Automatic** | On a page asking for a code, Sesame watches your inboxes for 4 minutes. The code is filled in as soon as the email arrives, and a ticket confirms it. |
+| ✋ **Ask first** | Untick *Fill in automatically* in the Sesame window: the ticket then shows a **Fill** button and nothing happens without your click. |
+| 🪟 **Sesame window** | The latest code and the ones from the last 30 minutes. One click fills a code into the page. Hover *Connected* to see which inboxes are read. |
+| ⌨️ **Shortcut** | `Alt` + `Shift` + `C` fills the latest code into the focused field. Change it in `chrome://extensions/shortcuts`. |
 
 <p align="center">
-  <img src="docs/card-filled.png" width="640" alt="The six boxes are filled in and the ticket says Filled">
+  <img src="docs/card-offer.png" width="560" alt="With automatic filling off, the ticket offers the code with a Fill button">
 </p>
 
-## What it handles
+## 🔧 How it works
 
-- Fields marked `autocomplete="one-time-code"`, or labelled "code", "OTP", "PIN", "verification"…
-  (sites in English and French).
-- Codes split across 4 to 8 separate boxes.
-- Sites built with React, Vue or Angular (the site is properly told the value changed).
-- Fields inside iframes (payment pages, embedded sign-ins).
-- It leaves postcode, promo code, bank card and search fields alone.
-- In emails, it rules out order numbers, prices, years and promo codes, and ignores codes from
-  emails older than 30 minutes.
+```mermaid
+flowchart LR
+    site["🌐 A site asks<br>for a code"] --> watch["👀 Sesame finds<br>the code field"]
+    gmail["📨 Gmail feed"] --> spot["🔎 Code spotted<br>in the new email"]
+    tabs["🗂️ Outlook, Yahoo,<br>iCloud… tab"] --> spot
+    watch --> fill["✍️ Filled in<br>+ ticket"]
+    spot --> fill
+```
 
-## Limits
+- **Finding the field**: `autocomplete="one-time-code"`, or a field labelled code, OTP, PIN,
+  verification… Postcode, promo code, card and search fields are left alone.
+- **Finding the code**: the number next to words like *code*, *verification* or *security*.
+  Order numbers, prices, years and promo codes are ruled out.
+- **Picking the right one**: only emails that arrived while the page was waiting, preferably from the
+  same site. Emails older than 30 minutes are ignored.
 
-- **Inboxes other than Gmail need their tab open.** They're read from the page, so their layout
-  matters. They've been tested on simulated pages; if yours isn't picked up, open an issue and say
-  which provider.
-- Only the **subject and preview** of an email are read. Nearly every service puts the code there,
-  but a code buried in the middle of a long email can be missed.
-- For Gmail, the email has to be **unread** when it arrives: once it's been opened elsewhere, Gmail
-  stops returning it. A code already picked up stays in the extension window for 30 minutes.
-- **Text messages (SMS)** aren't reachable from a browser extension.
+## 🔒 Privacy
 
-## Privacy
+- 🏠 Everything happens in your browser. There is no Sesame server.
+- 🌐 The only network request goes to `mail.google.com`, with the session you already have.
+  Other inboxes are read from the page already open in your tab.
+- 🧹 Codes are kept in memory for 30 minutes and wiped when the browser closes.
+- ✋ Your mailbox is never changed: nothing is marked as read, moved or deleted.
 
-Everything happens in your browser. The only network request Sesame makes is to `mail.google.com`,
-using the session you already have open. Other inboxes are read from the page already displayed in
-your tab. Nothing is sent anywhere else. Codes it finds stay in memory for 30 minutes and are wiped
-when the browser closes. Your mailbox is never changed: nothing is marked as read, moved or deleted.
+## ❓ FAQ
 
-## Files
+<details>
+<summary><b>Does it submit the form for me?</b></summary>
+<br>No. It fills in the code and stops there: you stay in control of the click.
+</details>
 
-| File | What it does |
-|---|---|
-| `manifest.json` | Extension manifest (Manifest V3, Chromium and Firefox) |
-| `background.js` | Reads Gmail, gathers codes from every inbox and picks the right one |
-| `webmail.js` | Reads the message list in Outlook, Yahoo, iCloud, Proton… tabs |
-| `codes.js` | Finds the code in an email and rules out false positives |
-| `content.js` | Finds the field on the page, fills it and shows the ticket |
-| `popup.html`, `popup.css`, `popup.js` | Extension window |
-| `_locales/` | English and French text |
-| `icons/` | Logo (SVG source) and icons |
+<details>
+<summary><b>Why do Outlook, Yahoo and the others need a tab open?</b></summary>
+<br>Only Gmail offers a feed an extension can read with your existing session. For the others, Sesame
+reads what your inbox tab already shows, which needs no password or API key.
+</details>
 
-## License
+<details>
+<summary><b>My inbox isn't picked up.</b></summary>
+<br>Those inboxes are read from their page layout, which providers change from time to time. They're
+tested on simulated pages: open an issue with the provider's name and it'll get fixed.
+</details>
 
-[MIT](LICENSE)
+<details>
+<summary><b>It missed a code.</b></summary>
+<br>Sesame reads the subject and preview of each email: a code buried deep in a long email can be
+missed. With Gmail, the email also has to be unread when it arrives. Codes already spotted stay in the
+Sesame window for 30 minutes.
+</details>
+
+<details>
+<summary><b>What about text messages (SMS)?</b></summary>
+<br>Browser extensions can't reach them, so Sesame only handles email.
+</details>
+
+## 🗂️ Project structure
+
+```
+manifest.json     Manifest V3, works in Chromium and Firefox
+background.js     reads Gmail, gathers codes from every inbox, picks the right one
+webmail.js        reads the message list in Outlook, Yahoo, iCloud, Proton… tabs
+codes.js          finds the code in an email, rules out false positives
+content.js        finds the field, fills it, shows the ticket
+popup.*           the Sesame window
+_locales/         English and French text
+icons/            logo (SVG source) and icons
+```
+
+## 📄 License
+
+[MIT](LICENSE). If Sesame saves you a few seconds a day, a ⭐ helps others find it.

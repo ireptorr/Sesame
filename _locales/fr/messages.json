@@ -22,7 +22,7 @@
   "codeLabel": { "message": "Code $CODE$", "placeholders": {"code": {"content": "$1"}} },
   "noField": { "message": "Aucun champ de code sur cette page. Le code est copié : colle-le avec Ctrl+V." },
   "emptyTitle": { "message": "Aucun code récent" },
-  "emptyText": { "message": "Dès qu'un mail contient un code, il apparaît ici pendant 30 minutes. Outlook, Yahoo, iCloud… : garde l'onglet de ta boîte mail ouvert." },
+  "emptyText": { "message": "Ils s'affichent ici dès qu'un mail arrive." },
   "authTitle": { "message": "Aucune boîte mail trouvée" },
   "authText": { "message": "Connecte-toi à Gmail dans ce navigateur, ou ouvre ta boîte Outlook, Yahoo, iCloud… dans un onglet." },
   "authAction": { "message": "Ouvrir Gmail" },
@@ -37,6 +37,5 @@
   "hintShortcut": { "message": "insère le dernier code dans le champ actif" },
   "hintChoose": { "message": "Choisir un raccourci clavier" },
   "hintFirefox": { "message": "Raccourci clavier : about:addons → roue dentée → Gérer les raccourcis." },
-  "cardNone": { "message": "Aucun code reçu ces 10 dernières minutes." },
-  "sources": { "message": "Boîtes lues" }
+  "cardNone": { "message": "Aucun code reçu ces 10 dernières minutes." }
 }

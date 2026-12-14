@@ -223,7 +223,6 @@ footer { margin: 0 14px; padding: 2px 0 12px; border-top: 1px solid var(--line);
   cursor: pointer;
 }
 .setting + .setting { border-top: 1px solid var(--line); }
-.setting.info { cursor: default; }
 .setting-value { min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .switch {

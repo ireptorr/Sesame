@@ -157,15 +157,9 @@ function renderList(items) {
   $('older').hidden = items.length === 0;
 }
 
-// Boîtes lues, toutes à la fois : « Gmail ×2 · Outlook ». Le détail (adresses) est dans l'infobulle.
+// Boîtes lues : pas de ligne dédiée, le détail apparaît au survol de « Connecté ».
 function renderSources(sources = []) {
-  $('sources-row').hidden = sources.length === 0;
-  const gmail = sources.filter((s) => s.kind === 'gmail');
-  const parts = [];
-  if (gmail.length) parts.push(gmail.length > 1 ? `Gmail ×${gmail.length}` : 'Gmail');
-  for (const s of sources) if (s.kind !== 'gmail') parts.push(s.name);
-  $('sources').textContent = parts.join(' · ');
-  $('sources').title = sources.map((s) => (s.email ? `${s.name} : ${s.email}` : s.name)).join('\n');
+  $('status').title = sources.map((s) => (s.email ? `${s.name} · ${s.email}` : s.name)).join('\n');
 }
 
 // Panneau d'état quand il n'y a aucun code à montrer.
