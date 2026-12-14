@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://github.com/ireptorr/Sesame/releases/latest"><img src="https://img.shields.io/github/v/release/ireptorr/Sesame?style=flat-square&label=version&color=B83C27" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/Manifest-V3-B83C27?style=flat-square" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/dependencies-0-B83C27?style=flat-square" alt="No dependencies">
+  <a href="https://github.com/ireptorr/Sesame/releases/latest"><img src="https://img.shields.io/github/downloads/ireptorr/Sesame/total?style=flat-square&label=downloads&color=B83C27" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/size-75_KB-B83C27?style=flat-square" alt="75 KB">
   <img src="https://img.shields.io/badge/license-MIT-B83C27?style=flat-square" alt="MIT license">
 </p>
