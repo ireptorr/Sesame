@@ -1,14 +1,12 @@
 {
   "extName": { "message": "Sesame" },
-  "extDescription": { "message": "Grabs the verification codes you receive in Gmail and fills them into the right field, like on iPhone." },
+  "extDescription": { "message": "Grabs the verification codes you receive by email (Gmail, Outlook, Yahoo, iCloud…) and fills them into the right field, like on iPhone." },
   "cmdFill": { "message": "Fill the latest code into the focused field" },
-
   "refresh": { "message": "Refresh" },
   "statusOk": { "message": "Connected" },
   "statusAuth": { "message": "Signed out" },
   "statusError": { "message": "Offline" },
   "statusPerm": { "message": "Access needed" },
-
   "fillInPage": { "message": "Fill in page" },
   "fill": { "message": "Fill" },
   "filled": { "message": "Filled" },
@@ -19,15 +17,14 @@
   "used": { "message": "used" },
   "alreadyUsed": { "message": "already used" },
   "justNow": { "message": "just now" },
-  "minAgo": { "message": "$N$ min ago", "placeholders": { "n": { "content": "$1" } } },
-  "minShort": { "message": "$N$ min", "placeholders": { "n": { "content": "$1" } } },
-  "codeLabel": { "message": "Code $CODE$", "placeholders": { "code": { "content": "$1" } } },
+  "minAgo": { "message": "$N$ min ago", "placeholders": {"n": {"content": "$1"}} },
+  "minShort": { "message": "$N$ min", "placeholders": {"n": {"content": "$1"}} },
+  "codeLabel": { "message": "Code $CODE$", "placeholders": {"code": {"content": "$1"}} },
   "noField": { "message": "No code field on this page. The code was copied: paste it with Ctrl+V." },
-
   "emptyTitle": { "message": "No recent codes" },
-  "emptyText": { "message": "As soon as an email contains a code, it shows up here for 30 minutes." },
-  "authTitle": { "message": "Gmail isn't signed in" },
-  "authText": { "message": "Sign in to Gmail in this browser, then reopen this window." },
+  "emptyText": { "message": "As soon as an email contains a code, it shows up here for 30 minutes. Outlook, Yahoo, iCloud…: keep your inbox open in a tab." },
+  "authTitle": { "message": "No inbox found" },
+  "authText": { "message": "Sign in to Gmail in this browser, or open your Outlook, Yahoo, iCloud… inbox in a tab." },
   "authAction": { "message": "Open Gmail" },
   "errorTitle": { "message": "Gmail isn't responding" },
   "errorText": { "message": "Check your internet connection, then try again." },
@@ -35,16 +32,11 @@
   "permTitle": { "message": "Permission needed" },
   "permText": { "message": "The extension needs to read Gmail and fill in fields on the sites you visit." },
   "permAction": { "message": "Allow access" },
-
   "autoFill": { "message": "Fill in automatically" },
-  "accountOne": { "message": "Gmail account" },
-  "accountMany": { "message": "Gmail accounts" },
-  "accountAll": { "message": "All ($N$)", "placeholders": { "n": { "content": "$1" } } },
-  "accountN": { "message": "Account $N$", "placeholders": { "n": { "content": "$1" } } },
   "keyShift": { "message": "Shift" },
   "hintShortcut": { "message": "fills the latest code into the focused field" },
   "hintChoose": { "message": "Set a keyboard shortcut" },
   "hintFirefox": { "message": "Keyboard shortcut: about:addons → gear icon → Manage Extension Shortcuts." },
-
-  "cardNone": { "message": "No code received in the last 10 minutes." }
+  "cardNone": { "message": "No code received in the last 10 minutes." },
+  "sources": { "message": "Reading" }
 }

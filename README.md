@@ -2,137 +2,156 @@
   <img src="icons/logo.svg" width="88" alt="">
 </p>
 
-<h1 align="center">Sésame</h1>
+<h1 align="center">Sesame</h1>
 
 <p align="center">
-  Les codes de vérification reçus sur Gmail, insérés tout seuls dans le bon champ.<br>
-  Comme sur iPhone, mais dans Chrome, Edge, Brave et Firefox.
+  Verification codes from your inbox, filled into the right field for you.<br>
+  Like on iPhone, but in Chrome, Edge, Brave and Firefox.
 </p>
 
-<p align="center"><a href="README.en.md">English version</a></p>
+<p align="center"><a href="README.fr.md">Version française</a></p>
 
 <p align="center">
-  <img src="docs/carte-proposee.png" width="640" alt="Sur une page qui demande un code à 6 chiffres, Sésame affiche en bas un ticket avec le code reçu et un bouton Insérer">
+  <img src="docs/card-offer.png" width="640" alt="On a page asking for a 6-digit code, Sesame shows a ticket at the bottom with the code and a Fill button">
 </p>
 
-Un site t'envoie un code par mail : plus besoin d'ouvrir Gmail, de chercher le mail, de copier et
-de revenir. Sésame repère le champ du code sur la page, attend le mail et met le code dedans.
-Il ne valide jamais le formulaire à ta place.
+A site emails you a code: no more switching to your inbox, finding the email, copying and coming back.
+Sesame spots the code field on the page, waits for the email and puts the code in.
+It never submits the form for you.
 
-- **Aucun compte, aucune clé** : l'extension utilise la session Gmail déjà ouverte dans ton navigateur.
-- **Rien ne sort de ton navigateur** : pas de serveur, pas de statistiques, pas de dépendance.
-- **Léger** : une soixantaine de Ko, du JavaScript sans framework.
+- **Works with most inboxes**: Gmail, Outlook, Yahoo, iCloud, Proton and more (see below).
+- **Every account at once**: all the Gmail accounts you're signed in to are read, nothing to pick.
+- **No account, no API key**: it uses the sessions already open in your browser.
+- **Nothing leaves your browser**: no server, no analytics, no dependencies. About 75 KB of plain JavaScript.
 
 <p align="center">
-  <img src="docs/popup-fr-clair.png" width="300" alt="Fenêtre de Sésame en thème clair : le dernier code sur un ticket, les codes plus anciens en dessous">
+  <img src="docs/popup-en-light.png" width="300" alt="Sesame window in light theme: the latest code on a ticket, older codes below, and the inboxes being read">
   &nbsp;&nbsp;
-  <img src="docs/popup-fr-sombre.png" width="300" alt="La même fenêtre en thème sombre">
+  <img src="docs/popup-en-dark.png" width="300" alt="The same window in dark theme">
 </p>
 
-## Installation
+## Supported inboxes
 
-Sésame n'est pas (encore) sur les boutiques d'extensions : on l'installe depuis ce dépôt.
+| Inbox | How it's read |
+|---|---|
+| **Gmail** (every signed-in account) | Directly, even with no Gmail tab open |
+| **Outlook / Hotmail / Microsoft 365**, **Yahoo Mail**, **AOL**, **iCloud Mail**, **Proton Mail** | From your inbox tab |
+| **Zoho**, **Fastmail**, **Tuta**, **GMX**, **WEB.DE**, **mail.com**, **Yandex**, **Infomaniak**, **OVHcloud** | From your inbox tab |
+| **Orange**, **SFR**, **Free**, **La Poste**, **Bbox** | From your inbox tab |
 
-**1. Récupérer le dossier**
+Gmail offers a feed the extension can read with your existing session. The others don't, so Sesame
+reads the message list of your inbox when it's open in a tab: keep it open (a pinned tab is perfect)
+and new codes are picked up as they arrive. It only reads the list: nothing is clicked, opened or
+marked as read.
 
-Clique sur **Code → Download ZIP** en haut de cette page, puis décompresse l'archive à un endroit où
-elle restera (le navigateur lit l'extension depuis ce dossier : s'il est supprimé ou déplacé,
-l'extension disparaît). Ou bien :
+> If your browser puts inactive tabs to sleep, add your inbox to the exceptions:
+> Chrome → Settings → Performance → *Always keep these sites active*;
+> Edge → Settings → System and performance → *Never put these sites to sleep*.
+
+## Install
+
+Sesame isn't on the extension stores (yet), so you install it from this repository.
+
+**1. Get the folder**
+
+Click **Code → Download ZIP** at the top of this page and unzip it somewhere it can stay (the browser
+loads the extension from that folder: delete or move it and the extension goes away). Or:
 
 ```sh
 git clone https://github.com/ireptorr/sesame.git
 ```
 
-**2. L'ajouter au navigateur**
+**2. Add it to your browser**
 
 <details open>
 <summary><b>Chrome, Edge, Brave</b></summary>
 
-1. Ouvre la page des extensions :
-   `chrome://extensions` dans Chrome, `edge://extensions` dans Edge, `brave://extensions` dans Brave.
-2. Active le **Mode développeur** (interrupteur en haut à droite ; à gauche dans Edge).
-3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier qui contient `manifest.json`.
-4. Épingle l'icône dans la barre d'outils (pièce de puzzle → punaise).
+1. Open the extensions page:
+   `chrome://extensions` in Chrome, `edge://extensions` in Edge, `brave://extensions` in Brave.
+2. Turn on **Developer mode** (top right; on the left in Edge).
+3. Click **Load unpacked** and pick the folder that contains `manifest.json`.
+4. Pin the icon to the toolbar (puzzle piece → pin).
 
-Le navigateur indique que l'extension peut « lire et modifier vos données sur tous les sites » :
-c'est ce qui lui permet de trouver le champ du code, quel que soit le site.
+The browser says the extension can "read and change your data on all websites": that's how it finds
+the code field, whatever the site.
 </details>
 
 <details>
-<summary><b>Firefox (version 121 ou plus)</b></summary>
+<summary><b>Firefox (121 or later)</b></summary>
 
-1. Ouvre `about:debugging#/runtime/this-firefox`.
-2. Clique sur **Charger un module complémentaire temporaire…** et choisis le fichier `manifest.json`.
-3. Ouvre l'extension depuis la barre d'outils : si Firefox n'a pas encore accordé l'accès aux sites,
-   clique sur **Autoriser l'accès**.
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and pick the `manifest.json` file.
+3. Open the extension from the toolbar: if Firefox hasn't granted site access yet, click **Allow access**.
 
-Firefox retire les modules temporaires à sa fermeture. Pour garder Sésame installé, il faut une
-version signée par Mozilla (envoi gratuit sur [addons.mozilla.org](https://addons.mozilla.org/developers/),
-en mode « non listé » si tu veux la garder pour toi). Le support de Firefox est le plus récent :
-si quelque chose cloche, ouvre une issue.
+Firefox removes temporary add-ons when it closes. To keep Sesame installed you need a build signed by
+Mozilla (free upload on [addons.mozilla.org](https://addons.mozilla.org/developers/), as "unlisted" if
+you want to keep it to yourself). Firefox support is the newest part: if something's off, open an issue.
 </details>
 
-**3. Rester connecté à Gmail** dans ce navigateur. C'est tout.
+**3. Stay signed in to your inbox** in that browser: Gmail as usual, or your Outlook, Yahoo, iCloud…
+inbox open in a tab. That's it.
 
-## Utilisation
+## Using it
 
-- **Automatique** : sur une page qui demande un code, Sésame surveille Gmail pendant 4 minutes.
-  Dès que le mail arrive, le code est inséré et un petit ticket le confirme en bas de la page.
-- **Avec confirmation** : décoche « Remplir automatiquement » dans la fenêtre de l'extension.
-  Le ticket propose alors un bouton **Insérer**, et rien n'est rempli sans ton clic.
-- **Fenêtre de l'extension** : le dernier code reçu, et ceux des 30 dernières minutes.
-  Un clic l'insère dans la page ouverte (et le copie au passage).
-- **Raccourci** `Alt` + `Maj` + `C` : insère le dernier code dans le champ où se trouve le curseur.
-  Il se change dans `chrome://extensions/shortcuts` (ou `about:addons` → roue dentée → Gérer les raccourcis).
-- **Plusieurs comptes Gmail** : ils sont détectés tout seuls. Par défaut Sésame les lit tous ; tu peux
-  n'en garder qu'un dans la fenêtre de l'extension.
-- **Langue** : l'interface suit celle du navigateur (français ou anglais).
+- **Automatic**: on a page asking for a code, Sesame watches your inboxes for 4 minutes. As soon as
+  the email arrives, the code is filled in and a small ticket confirms it at the bottom of the page.
+- **Ask first**: untick "Fill in automatically" in the extension window. The ticket then offers a
+  **Fill** button, and nothing is filled until you click it.
+- **Extension window**: the latest code and the ones from the last 30 minutes, plus the inboxes being
+  read. One click fills a code into the open page (and copies it too).
+- **Shortcut** `Alt` + `Shift` + `C`: fills the latest code into the focused field. Change it in
+  `chrome://extensions/shortcuts` (or `about:addons` → gear icon → Manage Extension Shortcuts).
+- **Language**: the interface follows your browser's language (English or French).
 
-Pour essayer : envoie-toi un mail avec l'objet « Votre code de vérification » et le texte
-« Votre code est 482913 », puis ouvre la fenêtre de l'extension.
+To try it: send yourself an email with the subject "Your verification code" and the text
+"Your code is 482913", then open the extension window.
 
 <p align="center">
-  <img src="docs/carte-inseree.png" width="640" alt="Les six cases sont remplies et le ticket indique Inséré">
+  <img src="docs/card-filled.png" width="640" alt="The six boxes are filled in and the ticket says Filled">
 </p>
 
-## Ce qu'il sait faire
+## What it handles
 
-- Champs marqués `autocomplete="one-time-code"`, ou nommés « code », « OTP », « PIN », « vérification »…
-  (sites en français et en anglais).
-- Codes répartis sur 4 à 8 cases séparées.
-- Sites en React, Vue ou Angular (le changement de valeur est bien signalé au site).
-- Champs dans des iframes (pages de paiement, connexions intégrées).
-- Il laisse tranquilles les champs de code postal, de code promo, de carte bancaire ou de recherche.
-- Dans les mails, il écarte les numéros de commande, les prix, les années et les codes promo.
+- Fields marked `autocomplete="one-time-code"`, or labelled "code", "OTP", "PIN", "verification"…
+  (sites in English and French).
+- Codes split across 4 to 8 separate boxes.
+- Sites built with React, Vue or Angular (the site is properly told the value changed).
+- Fields inside iframes (payment pages, embedded sign-ins).
+- It leaves postcode, promo code, bank card and search fields alone.
+- In emails, it rules out order numbers, prices, years and promo codes, and ignores codes from
+  emails older than 30 minutes.
 
-## Limites
+## Limits
 
-- **Gmail uniquement.** Sésame lit le flux des mails non lus de ta session Gmail.
-- Seuls l'**objet et l'aperçu** du mail sont lus. Presque tous les services y mettent le code, mais un
-  code perdu au milieu d'un long mail peut échapper.
-- Le mail doit être **non lu** à son arrivée : s'il a déjà été ouvert ailleurs, Gmail ne le renvoie
-  plus. Un code déjà repéré reste disponible 30 minutes dans la fenêtre de l'extension.
-- Les **SMS** ne sont pas accessibles à une extension de navigateur.
+- **Inboxes other than Gmail need their tab open.** They're read from the page, so their layout
+  matters. They've been tested on simulated pages; if yours isn't picked up, open an issue and say
+  which provider.
+- Only the **subject and preview** of an email are read. Nearly every service puts the code there,
+  but a code buried in the middle of a long email can be missed.
+- For Gmail, the email has to be **unread** when it arrives: once it's been opened elsewhere, Gmail
+  stops returning it. A code already picked up stays in the extension window for 30 minutes.
+- **Text messages (SMS)** aren't reachable from a browser extension.
 
-## Confidentialité
+## Privacy
 
-Tout se passe dans ton navigateur. Sésame ne contacte que `mail.google.com`, avec ta session déjà
-ouverte, et n'envoie rien ailleurs. Les codes trouvés restent en mémoire 30 minutes et sont effacés
-à la fermeture du navigateur. Ta boîte mail n'est jamais modifiée : rien n'est marqué comme lu,
-déplacé ou supprimé.
+Everything happens in your browser. The only network request Sesame makes is to `mail.google.com`,
+using the session you already have open. Other inboxes are read from the page already displayed in
+your tab. Nothing is sent anywhere else. Codes it finds stay in memory for 30 minutes and are wiped
+when the browser closes. Your mailbox is never changed: nothing is marked as read, moved or deleted.
 
-## Fichiers
+## Files
 
-| Fichier | Rôle |
+| File | What it does |
 |---|---|
-| `manifest.json` | Déclaration de l'extension (Manifest V3, Chromium et Firefox) |
-| `background.js` | Lit Gmail, détecte les comptes et choisit le bon code |
-| `codes.js` | Trouve le code dans un mail et écarte les faux positifs |
-| `content.js` | Repère le champ sur la page, le remplit et affiche le ticket |
-| `popup.html`, `popup.css`, `popup.js` | Fenêtre de l'extension |
-| `_locales/` | Textes en français et en anglais |
-| `icons/` | Logo (SVG source) et icônes |
+| `manifest.json` | Extension manifest (Manifest V3, Chromium and Firefox) |
+| `background.js` | Reads Gmail, gathers codes from every inbox and picks the right one |
+| `webmail.js` | Reads the message list in Outlook, Yahoo, iCloud, Proton… tabs |
+| `codes.js` | Finds the code in an email and rules out false positives |
+| `content.js` | Finds the field on the page, fills it and shows the ticket |
+| `popup.html`, `popup.css`, `popup.js` | Extension window |
+| `_locales/` | English and French text |
+| `icons/` | Logo (SVG source) and icons |
 
-## Licence
+## License
 
 [MIT](LICENSE)

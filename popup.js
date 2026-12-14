@@ -157,28 +157,15 @@ function renderList(items) {
   $('older').hidden = items.length === 0;
 }
 
-// Comptes détectés automatiquement : un seul -> on l'affiche ; plusieurs -> « Tous » ou l'un d'eux.
-function renderAccounts(accounts = [], setting) {
-  const select = $('account');
-  const single = $('account-single');
-  $('account-row').hidden = accounts.length === 0 && setting === 'all';
-  if (accounts.length <= 1 && setting === 'all') {
-    $('account-label').textContent = t('accountOne');
-    select.hidden = true;
-    single.hidden = false;
-    single.textContent = accounts[0]?.email || '';
-    single.title = single.textContent;
-    return;
-  }
-  $('account-label').textContent = t('accountMany');
-  select.hidden = false;
-  single.hidden = true;
-  select.replaceChildren(new Option(t('accountAll', accounts.length), 'all'));
-  for (const a of accounts) select.append(new Option(a.email || t('accountN', a.index + 1), String(a.index)));
-  if (setting !== 'all' && !accounts.some((a) => String(a.index) === String(setting))) {
-    select.append(new Option(t('accountN', Number(setting) + 1), String(setting)));
-  }
-  select.value = String(setting);
+// Boîtes lues, toutes à la fois : « Gmail ×2 · Outlook ». Le détail (adresses) est dans l'infobulle.
+function renderSources(sources = []) {
+  $('sources-row').hidden = sources.length === 0;
+  const gmail = sources.filter((s) => s.kind === 'gmail');
+  const parts = [];
+  if (gmail.length) parts.push(gmail.length > 1 ? `Gmail ×${gmail.length}` : 'Gmail');
+  for (const s of sources) if (s.kind !== 'gmail') parts.push(s.name);
+  $('sources').textContent = parts.join(' · ');
+  $('sources').title = sources.map((s) => (s.email ? `${s.name} : ${s.email}` : s.name)).join('\n');
 }
 
 // Panneau d'état quand il n'y a aucun code à montrer.
@@ -214,10 +201,10 @@ function showState(kind) {
   $('open-gmail').onclick = s.run;
 }
 
-function render({ status, codes, settings, accounts }) {
+function render({ status, codes, settings, sources }) {
   setStatus(status);
   $('autofill').checked = settings.autoFill;
-  renderAccounts(accounts, settings.account);
+  renderSources(sources);
 
   const [first, ...rest] = codes;
   $('skeleton').hidden = true;
@@ -282,12 +269,6 @@ function renderHint(shortcut) {
 }
 
 $('autofill').addEventListener('change', (e) => api.storage.local.set({ autoFill: e.target.checked }));
-$('account').addEventListener('change', async (e) => {
-  const v = e.target.value;
-  await api.storage.local.set({ account: v === 'all' ? 'all' : Number(v) });
-  lastHeroId = null;
-  refresh();
-});
 $('refresh').addEventListener('click', refresh);
 
 api.commands.getAll().then((cmds) => renderHint(cmds.find((c) => c.name === 'fill-code')?.shortcut));

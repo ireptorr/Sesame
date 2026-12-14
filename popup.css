@@ -223,6 +223,7 @@ footer { margin: 0 14px; padding: 2px 0 12px; border-top: 1px solid var(--line);
   cursor: pointer;
 }
 .setting + .setting { border-top: 1px solid var(--line); }
+.setting.info { cursor: default; }
 .setting-value { min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .switch {
@@ -252,15 +253,6 @@ footer { margin: 0 14px; padding: 2px 0 12px; border-top: 1px solid var(--line);
 .switch:checked { background: var(--accent); }
 .switch:checked::after { translate: 13px 0; }
 
-select {
-  max-width: 175px;
-  height: 27px;
-  padding: 0 6px;
-  border: 1px solid var(--line-strong);
-  border-radius: 7px;
-  background: var(--paper);
-  cursor: pointer;
-}
 
 .hint { margin-top: 4px; color: var(--muted); font-size: 11.5px; }
 kbd {

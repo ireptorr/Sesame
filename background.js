@@ -1,6 +1,7 @@
 // Arrière-plan : lit les mails non lus de Gmail (flux Atom, avec la session déjà ouverte
-// dans le navigateur), sur tous les comptes connectés, et garde les codes trouvés 30 min.
-// Rien ne sort du navigateur : aucune donnée n'est envoyée ailleurs que chez Gmail.
+// dans le navigateur) sur tous les comptes connectés, reçoit ceux des autres messageries
+// ouvertes dans un onglet (webmail.js), et garde les codes trouvés 30 min.
+// Rien ne sort du navigateur : la seule requête réseau est celle faite à Gmail.
 
 import { parseFeed, feedAccount, extractCode, matchesSite } from './codes.js';
 
@@ -15,9 +16,10 @@ const ACCOUNTS_TTL = 10 * 60 * 1000;
 const KEEP_MS = 30 * 60 * 1000;
 const EARLY_MS = 3 * 60 * 1000; // un mail arrivé juste avant la page compte s'il vient du même site
 const MANUAL_MS = 10 * 60 * 1000;
-const DEFAULTS = { autoFill: true, account: 'all' };
+const WEBMAIL_ALIVE_MS = 3 * 60 * 1000; // un onglet de messagerie donne signe de vie chaque minute
+const DEFAULTS = { autoFill: true };
 
-let cache = { at: 0, key: null, value: null };
+let cache = { at: 0, value: null };
 let known = { at: 0, list: null }; // comptes détectés : [{ index, email }]
 let inflight = null;
 
@@ -61,14 +63,8 @@ async function discover() {
   return { accounts: found, error };
 }
 
-async function readAccounts(setting) {
-  if (setting !== 'all') {
-    try {
-      return { accounts: [await readAccount(Number(setting))], error: null };
-    } catch (error) {
-      return { accounts: [], error };
-    }
-  }
+// Toujours tous les comptes ouverts : il n'y a rien à choisir.
+async function readAccounts() {
   if (!known.list || !known.list.length || Date.now() - known.at > ACCOUNTS_TTL) return discover();
   const results = await Promise.allSettled(known.list.map((a) => readAccount(a.index)));
   const accounts = [];
@@ -79,41 +75,87 @@ async function readAccounts(setting) {
   return { accounts, error: null };
 }
 
-async function loadCodes(force = false) {
-  const { account } = await getSettings();
-  const key = String(account);
-  if (!force && cache.value && cache.key === key && Date.now() - cache.at < CACHE_MS) return cache.value;
-  if (inflight) return inflight;
-
-  inflight = (async () => {
-    const { accounts, error } = await readAccounts(account);
-    const status = accounts.length ? 'ok' : error?.auth ? 'auth' : 'error';
-
-    // On garde les codes déjà vus (même si le mail a été lu depuis) pendant 30 min.
+// Les codes récents sont modifiés par Gmail et par les onglets de messagerie : une écriture à la fois.
+let lock = Promise.resolve();
+function updateRecent(add) {
+  const run = async () => {
     const { recent = [] } = await api.storage.session.get('recent');
     const byId = new Map(recent.map((e) => [e.id, e]));
-    for (const acc of accounts) {
-      for (const e of acc.entries) {
-        if (byId.has(e.id)) continue;
-        const code = extractCode(`${e.title} — ${e.summary}`);
-        if (code) {
-          byId.set(e.id, { id: e.id, code, title: e.title, name: e.name, email: e.email, issuedMs: e.issuedMs, account: acc.email });
-        }
-      }
-    }
+    for (const e of add) if (!byId.has(e.id)) byId.set(e.id, e); // un code déjà vu garde sa date
     const now = Date.now();
     const codes = [...byId.values()]
       .filter((e) => now - e.issuedMs < KEEP_MS)
       .sort((a, b) => b.issuedMs - a.issuedMs);
     await api.storage.session.set({ recent: codes });
+    return codes;
+  };
+  lock = lock.then(run, run);
+  return lock;
+}
 
-    const value = { status, codes, accounts: known.list || [] };
-    cache = { at: Date.now(), key, value };
+async function aliveWebmails() {
+  const { webmails = {} } = await api.storage.session.get('webmails');
+  const now = Date.now();
+  return Object.keys(webmails).filter((name) => now - webmails[name] < WEBMAIL_ALIVE_MS).sort();
+}
+
+async function loadCodes(force = false) {
+  if (!force && cache.value && Date.now() - cache.at < CACHE_MS) return cache.value;
+  if (inflight) return inflight;
+
+  inflight = (async () => {
+    const [{ accounts, error }, webmails] = await Promise.all([readAccounts(), aliveWebmails()]);
+    const status = accounts.length || webmails.length ? 'ok' : error?.auth ? 'auth' : 'error';
+
+    // On garde les codes déjà vus (même si le mail a été lu depuis) pendant 30 min.
+    const found = [];
+    for (const acc of accounts) {
+      for (const e of acc.entries) {
+        const code = extractCode(`${e.title} — ${e.summary}`);
+        if (code) found.push({ id: e.id, code, title: e.title, name: e.name, email: e.email, issuedMs: e.issuedMs, account: acc.email });
+      }
+    }
+    const codes = await updateRecent(found);
+
+    const sources = [
+      ...(known.list || []).map((a) => ({ kind: 'gmail', name: 'Gmail', email: a.email })),
+      ...webmails.map((name) => ({ kind: 'webmail', name })),
+    ];
+    const value = { status, codes, sources };
+    cache = { at: Date.now(), value };
     return value;
   })().finally(() => {
     inflight = null;
   });
   return inflight;
+}
+
+// Mails transmis par l'onglet d'une messagerie (webmail.js) : le code y est cherché ici.
+async function addWebmail({ provider, items = [] }) {
+  if (typeof provider !== 'string' || !Array.isArray(items)) return { ok: false };
+  const { webmails = {} } = await api.storage.session.get('webmails');
+  const isNew = !webmails[provider];
+  webmails[provider] = Date.now();
+  await api.storage.session.set({ webmails });
+  const found = [];
+  for (const it of items.slice(0, 50)) {
+    const text = String(it?.text || '').slice(0, 600);
+    const code = extractCode(text);
+    const issuedMs = Number(it?.issuedMs);
+    if (!code || !(issuedMs > 0) || issuedMs > Date.now() + 60000) continue;
+    found.push({
+      id: `${provider}:${code}`, // un même mail peut apparaître dans plusieurs lignes : un code = une entrée
+      code,
+      title: text.slice(0, 160),
+      name: String(it.sender || '').slice(0, 60) || provider,
+      email: '',
+      issuedMs: Math.min(issuedMs, Date.now()),
+      account: provider,
+    });
+  }
+  if (found.length) await updateRecent(found);
+  if (found.length || isNew) cache = { at: 0, value: null };
+  return { ok: true };
 }
 
 const sender = (e) => e.name || (e.email || '').split('@')[1] || 'Gmail';
@@ -151,11 +193,11 @@ async function bestFor({ hosts = [], since = Date.now(), manual = false }) {
 }
 
 async function listAll() {
-  const [{ status, codes, accounts }, settings, used] = await Promise.all([loadCodes(true), getSettings(), getUsed()]);
+  const [{ status, codes, sources }, settings, used] = await Promise.all([loadCodes(true), getSettings(), getUsed()]);
   return {
     status,
     settings,
-    accounts,
+    sources,
     codes: codes.map((e) => ({
       id: e.id, code: e.code, from: sender(e), subject: e.title, issuedMs: e.issuedMs,
       account: e.account, used: used.includes(e.id),
@@ -168,6 +210,7 @@ api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     check: () => bestFor(msg),
     list: () => listAll(),
     used: () => markUsed(msg.id),
+    webmail: () => addWebmail(msg),
   };
   const handler = handlers[msg?.type];
   if (!handler) return false;

@@ -1,14 +1,12 @@
 {
   "extName": { "message": "Sésame" },
-  "extDescription": { "message": "Récupère les codes de vérification reçus sur Gmail et les insère dans le bon champ, comme sur iPhone." },
+  "extDescription": { "message": "Récupère les codes de vérification reçus par mail (Gmail, Outlook, Yahoo, iCloud…) et les insère dans le bon champ, comme sur iPhone." },
   "cmdFill": { "message": "Insérer le dernier code reçu dans le champ actif" },
-
   "refresh": { "message": "Actualiser" },
   "statusOk": { "message": "Connecté" },
   "statusAuth": { "message": "Non connecté" },
   "statusError": { "message": "Hors ligne" },
   "statusPerm": { "message": "Accès requis" },
-
   "fillInPage": { "message": "Insérer dans la page" },
   "fill": { "message": "Insérer" },
   "filled": { "message": "Inséré" },
@@ -19,15 +17,14 @@
   "used": { "message": "utilisé" },
   "alreadyUsed": { "message": "déjà utilisé" },
   "justNow": { "message": "à l'instant" },
-  "minAgo": { "message": "il y a $N$ min", "placeholders": { "n": { "content": "$1" } } },
-  "minShort": { "message": "$N$ min", "placeholders": { "n": { "content": "$1" } } },
-  "codeLabel": { "message": "Code $CODE$", "placeholders": { "code": { "content": "$1" } } },
+  "minAgo": { "message": "il y a $N$ min", "placeholders": {"n": {"content": "$1"}} },
+  "minShort": { "message": "$N$ min", "placeholders": {"n": {"content": "$1"}} },
+  "codeLabel": { "message": "Code $CODE$", "placeholders": {"code": {"content": "$1"}} },
   "noField": { "message": "Aucun champ de code sur cette page. Le code est copié : colle-le avec Ctrl+V." },
-
   "emptyTitle": { "message": "Aucun code récent" },
-  "emptyText": { "message": "Dès qu'un mail contient un code, il apparaît ici pendant 30 minutes." },
-  "authTitle": { "message": "Gmail n'est pas connecté" },
-  "authText": { "message": "Connecte-toi à Gmail dans ce navigateur, puis rouvre cette fenêtre." },
+  "emptyText": { "message": "Dès qu'un mail contient un code, il apparaît ici pendant 30 minutes. Outlook, Yahoo, iCloud… : garde l'onglet de ta boîte mail ouvert." },
+  "authTitle": { "message": "Aucune boîte mail trouvée" },
+  "authText": { "message": "Connecte-toi à Gmail dans ce navigateur, ou ouvre ta boîte Outlook, Yahoo, iCloud… dans un onglet." },
   "authAction": { "message": "Ouvrir Gmail" },
   "errorTitle": { "message": "Gmail ne répond pas" },
   "errorText": { "message": "Vérifie ta connexion internet, puis réessaie." },
@@ -35,16 +32,11 @@
   "permTitle": { "message": "Autorisation nécessaire" },
   "permText": { "message": "L'extension doit pouvoir lire Gmail et remplir les champs des sites que tu visites." },
   "permAction": { "message": "Autoriser l'accès" },
-
   "autoFill": { "message": "Remplir automatiquement" },
-  "accountOne": { "message": "Compte Gmail" },
-  "accountMany": { "message": "Comptes Gmail" },
-  "accountAll": { "message": "Tous ($N$)", "placeholders": { "n": { "content": "$1" } } },
-  "accountN": { "message": "Compte $N$", "placeholders": { "n": { "content": "$1" } } },
   "keyShift": { "message": "Maj" },
   "hintShortcut": { "message": "insère le dernier code dans le champ actif" },
   "hintChoose": { "message": "Choisir un raccourci clavier" },
   "hintFirefox": { "message": "Raccourci clavier : about:addons → roue dentée → Gérer les raccourcis." },
-
-  "cardNone": { "message": "Aucun code reçu ces 10 dernières minutes." }
+  "cardNone": { "message": "Aucun code reçu ces 10 dernières minutes." },
+  "sources": { "message": "Boîtes lues" }
 }
