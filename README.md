@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Firefox-1A1A19?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox">
 </p>
 <p align="center">
+  <a href="https://github.com/ireptorr/Sesame/releases/latest"><img src="https://img.shields.io/github/v/release/ireptorr/Sesame?style=flat-square&label=version&color=B83C27" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/Manifest-V3-B83C27?style=flat-square" alt="Manifest V3">
   <img src="https://img.shields.io/badge/dependencies-0-B83C27?style=flat-square" alt="No dependencies">
   <img src="https://img.shields.io/badge/size-75_KB-B83C27?style=flat-square" alt="75 KB">
@@ -64,8 +65,12 @@
 
 Sesame isn't on the extension stores yet: it installs from this repository in about a minute.
 
-**1. Download** — click **Code → Download ZIP** at the top of this page and unzip it somewhere it can
-stay (the browser loads the extension from that folder). Or:
+**1. Download** the latest version and unzip it somewhere it can stay (the browser loads the extension
+from that folder):
+
+<a href="https://github.com/ireptorr/Sesame/releases/latest/download/Sesame.zip"><img src="https://img.shields.io/badge/Download-Sesame.zip-B83C27?style=for-the-badge&logo=github&logoColor=white" alt="Download Sesame.zip"></a>
+
+Or, with git:
 
 ```sh
 git clone https://github.com/ireptorr/Sesame.git

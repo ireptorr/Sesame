@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Firefox-1A1A19?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox">
 </p>
 <p align="center">
+  <a href="https://github.com/ireptorr/Sesame/releases/latest"><img src="https://img.shields.io/github/v/release/ireptorr/Sesame?style=flat-square&label=version&color=B83C27" alt="Dernière version"></a>
   <img src="https://img.shields.io/badge/Manifest-V3-B83C27?style=flat-square" alt="Manifest V3">
   <img src="https://img.shields.io/badge/dépendances-0-B83C27?style=flat-square" alt="Aucune dépendance">
   <img src="https://img.shields.io/badge/taille-75_Ko-B83C27?style=flat-square" alt="75 Ko">
@@ -64,8 +65,12 @@
 
 Sésame n'est pas encore sur les boutiques d'extensions : il s'installe depuis ce dépôt en une minute.
 
-**1. Télécharger** — clique sur **Code → Download ZIP** en haut de cette page et décompresse l'archive
-à un endroit où elle restera (le navigateur lit l'extension depuis ce dossier). Ou bien :
+**1. Télécharger** la dernière version et décompresser l'archive à un endroit où elle restera (le
+navigateur lit l'extension depuis ce dossier) :
+
+<a href="https://github.com/ireptorr/Sesame/releases/latest/download/Sesame.zip"><img src="https://img.shields.io/badge/Télécharger-Sesame.zip-B83C27?style=for-the-badge&logo=github&logoColor=white" alt="Télécharger Sesame.zip"></a>
+
+Ou bien, avec git :
 
 ```sh
 git clone https://github.com/ireptorr/Sesame.git
