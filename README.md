@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.png" width="560" alt="Animation: a site asks for a 6-digit code, the email arrives, Sesame fills in the six boxes and a ticket slides in saying Filled">
+  <img src="docs/demo.png" width="620" alt="Animation: a site asks for a 6-digit code, the email arrives, Sesame fills in the six boxes and a ticket slides in saying Filled">
 </p>
 
 ---
@@ -108,10 +108,11 @@ Firefox support is the newest part: if something's off, open an issue.
 
 **Read directly, no tab needed**
 
-<img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail">
+<p><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></p>
 
 **Read from your open inbox tab**
 
+<p>
 <img src="https://img.shields.io/badge/Outlook-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white" alt="Outlook">
 <img src="https://img.shields.io/badge/Yahoo_Mail-6001D2?style=for-the-badge&logo=yahoo&logoColor=white" alt="Yahoo Mail">
 <img src="https://img.shields.io/badge/iCloud_Mail-3693F3?style=for-the-badge&logo=icloud&logoColor=white" alt="iCloud Mail">
@@ -131,6 +132,7 @@ Firefox support is the newest part: if something's off, open an issue.
 <img src="https://img.shields.io/badge/Free-CD1E25?style=for-the-badge" alt="Free">
 <img src="https://img.shields.io/badge/La_Poste-FFC800?style=for-the-badge" alt="La Poste">
 <img src="https://img.shields.io/badge/Bbox-0055A4?style=for-the-badge" alt="Bbox">
+</p>
 
 Gmail offers a feed Sesame can read with your existing session. The others don't, so Sesame reads the
 message list of your inbox while it's open in a tab. Keep it open (a 📌 pinned tab is perfect) and new

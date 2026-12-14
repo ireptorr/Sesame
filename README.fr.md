@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo-fr.png" width="560" alt="Animation : un site demande un code à 6 chiffres, le mail arrive, Sésame remplit les six cases et un ticket indique Inséré">
+  <img src="docs/demo-fr.png" width="620" alt="Animation : un site demande un code à 6 chiffres, le mail arrive, Sésame remplit les six cases et un ticket indique Inséré">
 </p>
 
 ---
@@ -109,10 +109,11 @@ ouverte dans un onglet. C'est prêt 🎉
 
 **Lue directement, sans onglet ouvert**
 
-<img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail">
+<p><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></p>
 
 **Lues depuis l'onglet de ta boîte**
 
+<p>
 <img src="https://img.shields.io/badge/Outlook-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white" alt="Outlook">
 <img src="https://img.shields.io/badge/Yahoo_Mail-6001D2?style=for-the-badge&logo=yahoo&logoColor=white" alt="Yahoo Mail">
 <img src="https://img.shields.io/badge/iCloud_Mail-3693F3?style=for-the-badge&logo=icloud&logoColor=white" alt="iCloud Mail">
@@ -132,6 +133,7 @@ ouverte dans un onglet. C'est prêt 🎉
 <img src="https://img.shields.io/badge/Free-CD1E25?style=for-the-badge" alt="Free">
 <img src="https://img.shields.io/badge/La_Poste-FFC800?style=for-the-badge" alt="La Poste">
 <img src="https://img.shields.io/badge/Bbox-0055A4?style=for-the-badge" alt="Bbox">
+</p>
 
 Gmail propose un flux que Sésame peut lire avec ta session. Les autres non : Sésame lit donc la liste des
 mails de ta boîte quand elle est ouverte dans un onglet. Garde-la ouverte (un onglet 📌 épinglé, c'est
