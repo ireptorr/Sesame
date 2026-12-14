@@ -58,7 +58,7 @@ Click **Code → Download ZIP** at the top of this page and unzip it somewhere i
 loads the extension from that folder: delete or move it and the extension goes away). Or:
 
 ```sh
-git clone https://github.com/ireptorr/sesame.git
+git clone https://github.com/ireptorr/Sesame.git
 ```
 
 **2. Add it to your browser**

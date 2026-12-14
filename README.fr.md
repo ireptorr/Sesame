@@ -60,7 +60,7 @@ elle restera (le navigateur lit l'extension depuis ce dossier : s'il est supprim
 l'extension disparaît). Ou bien :
 
 ```sh
-git clone https://github.com/ireptorr/sesame.git
+git clone https://github.com/ireptorr/Sesame.git
 ```
 
 **2. L'ajouter au navigateur**
