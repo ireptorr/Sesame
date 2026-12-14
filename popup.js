@@ -1,6 +1,5 @@
 const api = globalThis.browser ?? globalThis.chrome; // Firefox : browser.*, Chromium : chrome.*
 const $ = (id) => document.getElementById(id);
-const IS_FIREFOX = api.runtime.getURL('').startsWith('moz-extension:');
 // Firefox n'accorde pas toujours l'accès aux sites à l'installation : on le demande ici.
 const ORIGINS = ['https://mail.google.com/*', 'http://*/*', 'https://*/*'];
 
@@ -240,26 +239,19 @@ async function refresh() {
   }
 }
 
+// Raccourci clavier : affiché seulement s'il est défini, sans lien pour le changer.
 function renderHint(shortcut) {
   const hint = $('hint');
   hint.replaceChildren();
-  if (shortcut) {
-    shortcut.split('+').forEach((key, i) => {
-      if (i) hint.append(' + ');
-      const k = document.createElement('kbd');
-      k.textContent = key.replace('Shift', t('keyShift'));
-      hint.append(k);
-    });
-    // typographie : « Alt + Maj + C : … » en français, « Alt + Shift + C: … » en anglais
-    hint.append(`${t('keyShift') === 'Maj' ? ' : ' : ': '}${t('hintShortcut')}`);
-  } else if (IS_FIREFOX) {
-    hint.textContent = t('hintFirefox');
-  } else {
-    const a = document.createElement('a');
-    a.textContent = t('hintChoose');
-    a.addEventListener('click', () => api.tabs.create({ url: 'chrome://extensions/shortcuts' }));
-    hint.append(a);
-  }
+  if (!shortcut) return;
+  shortcut.split('+').forEach((key, i) => {
+    if (i) hint.append(' + ');
+    const k = document.createElement('kbd');
+    k.textContent = key.replace('Shift', t('keyShift'));
+    hint.append(k);
+  });
+  // typographie : « Alt + Maj + C : … » en français, « Alt + Shift + C: … » en anglais
+  hint.append(`${t('keyShift') === 'Maj' ? ' : ' : ': '}${t('hintShortcut')}`);
 }
 
 $('autofill').addEventListener('change', (e) => api.storage.local.set({ autoFill: e.target.checked }));

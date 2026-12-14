@@ -35,7 +35,5 @@
   "autoFill": { "message": "Remplir automatiquement" },
   "keyShift": { "message": "Maj" },
   "hintShortcut": { "message": "insère le dernier code dans le champ actif" },
-  "hintChoose": { "message": "Choisir un raccourci clavier" },
-  "hintFirefox": { "message": "Raccourci clavier : about:addons → roue dentée → Gérer les raccourcis." },
   "cardNone": { "message": "Aucun code reçu ces 10 dernières minutes." }
 }

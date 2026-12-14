@@ -35,7 +35,5 @@
   "autoFill": { "message": "Fill in automatically" },
   "keyShift": { "message": "Shift" },
   "hintShortcut": { "message": "fills the latest code into the focused field" },
-  "hintChoose": { "message": "Set a keyboard shortcut" },
-  "hintFirefox": { "message": "Keyboard shortcut: about:addons → gear icon → Manage Extension Shortcuts." },
   "cardNone": { "message": "No code received in the last 10 minutes." }
 }
