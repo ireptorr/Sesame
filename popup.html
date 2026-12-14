@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="icons/logo.svg" width="24" height="24" alt="">
+    <h1 data-i18n="extName">Sesame</h1>
+    <span id="status" class="status" data-state="loading" role="status"><i aria-hidden="true"></i><span id="status-text">…</span></span>
+    <button id="refresh" class="icon-btn" type="button" data-i18n-label="refresh">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 7.5A6.5 6.5 0 1 0 16.5 12"/><path d="M16.5 3.5v4h-4"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="skeleton" class="hero" aria-hidden="true">
+      <div class="ticket">
+        <div class="ticket-top"><div class="ticket-head"><span class="sk sk-mono"></span><span class="sk sk-from"></span></div><div class="sk sk-code"></div></div>
+        <div class="ticket-bottom"><div class="sk sk-btn"></div></div>
+      </div>
+    </section>
+
+    <section id="hero" class="hero" hidden>
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-head">
+            <span id="hero-mono" class="mono" aria-hidden="true"></span>
+            <span id="hero-from" class="from"></span>
+            <span id="hero-time" class="time"></span>
+          </div>
+          <p id="hero-code" class="code"></p>
+        </div>
+        <div class="ticket-bottom">
+          <button id="hero-insert" class="btn primary" type="button" data-i18n="fillInPage"></button>
+          <button id="hero-copy" class="btn" type="button" data-i18n="copy"></button>
+        </div>
+      </div>
+      <p id="hero-note" class="note" role="status"></p>
+    </section>
+
+    <section id="older" class="older" hidden>
+      <h2 data-i18n="earlier"></h2>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section id="empty" class="state" hidden>
+      <p class="state-title" data-i18n="emptyTitle"></p>
+      <p class="state-text" data-i18n="emptyText"></p>
+    </section>
+
+    <section id="auth" class="state" hidden>
+      <p class="state-title"></p>
+      <p class="state-text"></p>
+      <button id="open-gmail" class="btn primary" type="button"></button>
+    </section>
+  </main>
+
+  <footer>
+    <label class="setting">
+      <span data-i18n="autoFill"></span>
+      <input type="checkbox" id="autofill" class="switch">
+    </label>
+    <label id="account-row" class="setting" hidden>
+      <span id="account-label"></span>
+      <select id="account"></select>
+      <span id="account-single" class="setting-value" hidden></span>
+    </label>
+    <p id="hint" class="hint"></p>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
