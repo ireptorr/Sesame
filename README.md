@@ -42,7 +42,7 @@
 
 <table>
   <tr>
-    <td width="50%">⚡ <b>Hands-free</b><br>The code lands in the field by itself. No tab switching, no copy and paste.</td>
+    <td width="50%">⚡ <b>Hands-free</b><br>The code lands in the field and the form is submitted, like on an iPhone. No tab switching, no copy and paste.</td>
     <td width="50%">📬 <b>Most inboxes</b><br>Gmail, Outlook, Yahoo, iCloud, Proton and a dozen more.</td>
   </tr>
   <tr>
@@ -153,6 +153,7 @@ codes are picked up as they arrive.
 | | |
 |---|---|
 | 🤖 **Automatic** | On a page asking for a code, Sesame watches your inboxes for 4 minutes. The code is filled in as soon as the email arrives, and a ticket confirms it. |
+| ✅ **Submit** | Once the code is in, Sesame clicks the page's confirm button (*Verify*, *Continue*…), never *Resend* or *Cancel*. Untick *Submit automatically* in the Sesame window to click it yourself. |
 | ✋ **Ask first** | Untick *Fill in automatically* in the Sesame window: the ticket then shows a **Fill** button and nothing happens without your click. |
 | 🪟 **Sesame window** | The latest code and the ones from the last 30 minutes. One click fills a code into the page. Hover *Connected* to see which inboxes are read. |
 | ⌨️ **Shortcut** | `Alt` + `Shift` + `C` fills the latest code into the focused field. Change it in `chrome://extensions/shortcuts`. |
@@ -168,7 +169,7 @@ flowchart LR
     site["🌐 A site asks<br>for a code"] --> watch["👀 Sesame finds<br>the code field"]
     gmail["📨 Gmail feed"] --> spot["🔎 Code spotted<br>in the new email"]
     tabs["🗂️ Outlook, Yahoo,<br>iCloud… tab"] --> spot
-    watch --> fill["✍️ Filled in<br>+ ticket"]
+    watch --> fill["✍️ Filled in,<br>submitted + ticket"]
     spot --> fill
 ```
 
@@ -191,7 +192,9 @@ flowchart LR
 
 <details>
 <summary><b>Does it submit the form for me?</b></summary>
-<br>No. It fills in the code and stops there: you stay in control of the click.
+<br>Yes, like on an iPhone: once the code is in, Sesame clicks the page's confirm button. It waits a moment first,
+never clicks <i>Resend</i>, <i>Cancel</i> or <i>Back</i>, and does nothing if the site already submits on its own or if the
+full code isn't in the field. To click yourself, untick <i>Submit automatically</i> in the Sesame window.
 </details>
 
 <details>
@@ -225,7 +228,7 @@ manifest.json     Manifest V3, works in Chromium and Firefox
 background.js     reads Gmail, gathers codes from every inbox, picks the right one
 webmail.js        reads the message list in Outlook, Yahoo, iCloud, Proton… tabs
 codes.js          finds the code in an email, rules out false positives
-content.js        finds the field, fills it, shows the ticket
+content.js        finds the field, fills it, clicks confirm, shows the ticket
 popup.*           the Sesame window
 _locales/         English and French text
 icons/            logo (SVG source) and icons

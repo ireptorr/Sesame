@@ -10,6 +10,8 @@
   "fillInPage": { "message": "Insérer dans la page" },
   "fill": { "message": "Insérer" },
   "filled": { "message": "Inséré" },
+
+  "submitted": { "message": "Validé" },
   "copy": { "message": "Copier" },
   "copied": { "message": "Copié" },
   "close": { "message": "Fermer" },
@@ -33,6 +35,8 @@
   "permText": { "message": "L'extension doit pouvoir lire Gmail et remplir les champs des sites que tu visites." },
   "permAction": { "message": "Autoriser l'accès" },
   "autoFill": { "message": "Remplir automatiquement" },
+
+  "autoSubmit": { "message": "Valider automatiquement" },
   "keyShift": { "message": "Maj" },
   "hintShortcut": { "message": "insère le dernier code dans le champ actif" },
   "cardNone": { "message": "Aucun code reçu ces 10 dernières minutes." }

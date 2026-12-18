@@ -42,7 +42,7 @@
 
 <table>
   <tr>
-    <td width="50%">⚡ <b>Sans les mains</b><br>Le code arrive tout seul dans le champ. Pas de changement d'onglet, pas de copier-coller.</td>
+    <td width="50%">⚡ <b>Sans les mains</b><br>Le code arrive tout seul dans le champ et le formulaire est validé, comme sur iPhone. Pas de changement d'onglet, pas de copier-coller.</td>
     <td width="50%">📬 <b>La plupart des boîtes</b><br>Gmail, Outlook, Yahoo, iCloud, Proton et une douzaine d'autres.</td>
   </tr>
   <tr>
@@ -154,6 +154,7 @@ parfait) et les nouveaux codes sont repérés dès leur arrivée.
 | | |
 |---|---|
 | 🤖 **Automatique** | Sur une page qui demande un code, Sésame surveille tes boîtes pendant 4 minutes. Le code est inséré dès l'arrivée du mail, et un ticket le confirme. |
+| ✅ **Validation** | Une fois le code en place, Sésame clique le bouton de validation de la page (*Vérifier*, *Continuer*…), jamais *Renvoyer* ni *Annuler*. Décoche *Valider automatiquement* dans la fenêtre de Sésame pour cliquer toi-même. |
 | ✋ **Avec confirmation** | Décoche *Remplir automatiquement* dans la fenêtre de Sésame : le ticket affiche alors un bouton **Insérer** et rien ne se passe sans ton clic. |
 | 🪟 **Fenêtre de Sésame** | Le dernier code et ceux des 30 dernières minutes. Un clic insère un code dans la page. Survole *Connecté* pour voir les boîtes lues. |
 | ⌨️ **Raccourci** | `Alt` + `Maj` + `C` insère le dernier code dans le champ actif. Il se change dans `chrome://extensions/shortcuts`. |
@@ -169,7 +170,7 @@ flowchart LR
     site["🌐 Un site demande<br>un code"] --> watch["👀 Sésame trouve<br>le champ"]
     gmail["📨 Flux Gmail"] --> spot["🔎 Code repéré<br>dans le nouveau mail"]
     tabs["🗂️ Onglet Outlook,<br>Yahoo, iCloud…"] --> spot
-    watch --> fill["✍️ Inséré<br>+ ticket"]
+    watch --> fill["✍️ Inséré, validé<br>+ ticket"]
     spot --> fill
 ```
 
@@ -192,7 +193,10 @@ flowchart LR
 
 <details>
 <summary><b>Est-ce qu'il valide le formulaire à ma place ?</b></summary>
-<br>Non. Il remplit le code et s'arrête là : c'est toi qui cliques.
+<br>Oui, comme sur iPhone : une fois le code en place, Sésame clique le bouton de validation de la page. Il attend
+un court instant, ne clique jamais <i>Renvoyer</i>, <i>Annuler</i> ou <i>Retour</i>, et ne fait rien si le site valide déjà
+tout seul ou si le code n'est pas complet. Pour cliquer toi-même, décoche <i>Valider automatiquement</i> dans la
+fenêtre de Sésame.
 </details>
 
 <details>
@@ -227,7 +231,7 @@ manifest.json     Manifest V3, fonctionne sous Chromium et Firefox
 background.js     lit Gmail, rassemble les codes de toutes les boîtes, choisit le bon
 webmail.js        lit la liste des mails dans les onglets Outlook, Yahoo, iCloud, Proton…
 codes.js          trouve le code dans un mail, écarte les faux positifs
-content.js        trouve le champ, le remplit, affiche le ticket
+content.js        trouve le champ, le remplit, clique Valider, affiche le ticket
 popup.*           la fenêtre de Sésame
 _locales/         textes en français et en anglais
 icons/            logo (SVG source) et icônes

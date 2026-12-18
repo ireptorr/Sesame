@@ -17,7 +17,7 @@ const KEEP_MS = 30 * 60 * 1000;
 const EARLY_MS = 3 * 60 * 1000; // un mail arrivé juste avant la page compte s'il vient du même site
 const MANUAL_MS = 10 * 60 * 1000;
 const WEBMAIL_ALIVE_MS = 3 * 60 * 1000; // un onglet de messagerie donne signe de vie chaque minute
-const DEFAULTS = { autoFill: true };
+const DEFAULTS = { autoFill: true, autoSubmit: true };
 
 let cache = { at: 0, value: null };
 let known = { at: 0, list: null }; // comptes détectés : [{ index, email }]

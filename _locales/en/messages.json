@@ -10,6 +10,8 @@
   "fillInPage": { "message": "Fill in page" },
   "fill": { "message": "Fill" },
   "filled": { "message": "Filled" },
+
+  "submitted": { "message": "Submitted" },
   "copy": { "message": "Copy" },
   "copied": { "message": "Copied" },
   "close": { "message": "Close" },
@@ -33,6 +35,8 @@
   "permText": { "message": "The extension needs to read Gmail and fill in fields on the sites you visit." },
   "permAction": { "message": "Allow access" },
   "autoFill": { "message": "Fill in automatically" },
+
+  "autoSubmit": { "message": "Submit automatically" },
   "keyShift": { "message": "Shift" },
   "hintShortcut": { "message": "fills the latest code into the focused field" },
   "cardNone": { "message": "No code received in the last 10 minutes." }

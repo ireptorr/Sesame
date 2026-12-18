@@ -197,6 +197,7 @@ function showState(kind) {
 function render({ status, codes, settings, sources }) {
   setStatus(status);
   $('autofill').checked = settings.autoFill;
+  $('autosubmit').checked = settings.autoSubmit;
   renderSources(sources);
 
   const [first, ...rest] = codes;
@@ -255,6 +256,7 @@ function renderHint(shortcut) {
 }
 
 $('autofill').addEventListener('change', (e) => api.storage.local.set({ autoFill: e.target.checked }));
+$('autosubmit').addEventListener('change', (e) => api.storage.local.set({ autoSubmit: e.target.checked }));
 $('refresh').addEventListener('click', refresh);
 
 api.commands.getAll().then((cmds) => renderHint(cmds.find((c) => c.name === 'fill-code')?.shortcut));

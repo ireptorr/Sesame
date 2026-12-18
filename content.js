@@ -1,5 +1,5 @@
 // Script de page : repère un champ « code de vérification », demande au service
-// worker si un code est arrivé par mail, puis l'insère (sans jamais valider le formulaire).
+// worker si un code est arrivé par mail, l'insère, puis clique le bouton de validation (réglable).
 (() => {
   const api = globalThis.browser ?? globalThis.chrome; // Firefox : browser.*, Chromium : chrome.*
   if (window.__codesMail) return;
@@ -146,6 +146,84 @@
     return t.els.map((el) => el.value).join('') === code.slice(0, t.els.length);
   }
 
+  // ---------- Validation automatique ----------
+  // Comme sur iPhone : une fois le code inséré, on clique le bouton qui valide le formulaire.
+  // Jamais « Renvoyer le code », « Annuler », « Retour »… et seulement si le code entier est en place.
+
+  const SUBMIT_DELAY = 600; // le temps de voir le code, et de laisser le site valider tout seul s'il le fait
+  const SUBMIT_WAIT = 2500; // un bouton encore désactivé a jusque-là pour s'activer
+  const GO =
+    /v[ée]rifi|valid|confirm|continu|submit|soumettre|envoyer|\bsend\b|suivant|\bnext\b|sign ?in|log ?in|connexion|connecter|\bok\b|termin|\bdone\b|proceed|poursuivre|activ|d[ée]verrouill|unlock|authenti|acc[ée]der|\baccess\b|\bverify\b/;
+  const STAY =
+    /renvoy|re ?send|send (it )?again|send (a )?new|get (a )?new|nouveau code|new code|autre (m[ée]thode|fa[çc]on|option|moyen)|another (way|method|option)|try another|annul|cancel|retour|\bback\b|pr[ée]c[ée]dent|previous|modifi|\bchange\b|\bedit\b|different|\baide\b|\bhelp\b|ignor|\bskip\b|plus tard|later|\bsms\b|appel|\bcall\b|copi|\bcopy\b|coller|paste|effacer|\bclear\b|d[ée]connex|log ?out|sign ?out/;
+  const BUTTONS = 'button, input[type=submit], input[type=button], [role=button]';
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const compact = (s) => String(s || '').replace(/[\s-]/g, '').toUpperCase();
+  const typed = (f) => compact(f.els.map((el) => el.value).join(''));
+  const buttonText = (b) =>
+    normalize(b.tagName === 'INPUT' ? b.value : `${b.textContent} ${b.getAttribute('aria-label') || ''} ${b.title || ''}`);
+  const shown = (b) => {
+    const r = b.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return false;
+    const st = getComputedStyle(b);
+    return st.visibility !== 'hidden' && st.display !== 'none';
+  };
+  const inactive = (b) => b.disabled || b.getAttribute('aria-disabled') === 'true';
+
+  // Formulaire envoyé ou page quittée : noté dès le départ, car un site peut valider tout seul
+  // au dernier chiffre, pendant même que Sésame remplit les cases.
+  let lastSubmit = 0;
+  document.addEventListener('submit', () => (lastSubmit = Date.now()), true);
+  addEventListener('pagehide', () => (lastSubmit = Date.now()));
+
+  // Le bouton le plus proche après le champ, en remontant bloc par bloc (sans sortir du formulaire).
+  function submitButton(f) {
+    const last = f.els[f.els.length - 1];
+    const form = f.els[0].form || f.els[0].closest('form');
+    const ok = (b) => {
+      if (!shown(b) || f.els.includes(b)) return false;
+      const text = buttonText(b);
+      if (STAY.test(text)) return false;
+      return GO.test(text) || (!!form && b.type === 'submit' && (b.tagName === 'BUTTON' || b.tagName === 'INPUT'));
+    };
+    const after = (b) => last.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING;
+    const top = form || document.body;
+    for (let node = last.parentElement, depth = 0; node && depth < 8; node = node.parentElement, depth++) {
+      const hit = [...node.querySelectorAll(BUTTONS)].find((b) => after(b) && ok(b));
+      if (hit) return hit;
+      if (node === top) break;
+    }
+    return form ? [...form.querySelectorAll(BUTTONS)].find(ok) || null : null;
+  }
+
+  // `since` : moment où le remplissage a commencé.
+  async function autoSubmit(f, code, since) {
+    const { autoSubmit = true } = await api.storage.local.get({ autoSubmit: true }).catch(() => ({}));
+    if (!autoSubmit || typed(f) !== compact(code)) return false;
+    for (let waited = 100; waited <= SUBMIT_WAIT; waited += 100) {
+      await sleep(100);
+      // Le site a validé tout seul, a changé d'étape, ou le code a été modifié : on ne touche à rien.
+      if (lastSubmit >= since || !alive(f) || typed(f) !== compact(code)) return false;
+      if (waited < SUBMIT_DELAY) continue;
+      const btn = submitButton(f);
+      if (btn && !inactive(btn)) {
+        btn.click();
+        return true;
+      }
+      if (!btn) {
+        const form = f.els[0].form;
+        if (form && ![...form.querySelectorAll(BUTTONS)].some(shown)) {
+          form.requestSubmit(); // formulaire validé à la touche Entrée, sans bouton
+          return true;
+        }
+        return false;
+      }
+      // bouton encore désactivé : le site n'a pas fini de prendre en compte la saisie, on patiente
+    }
+    return false;
+  }
+
   // ---------- Petite carte en bas de l'écran ----------
   // Un talon de ticket papier : le code à gauche, l'action sur la partie détachable.
   // Isolé dans un shadow DOM ; les encoches sont de vraies découpes (masque), la page se voit au travers.
@@ -247,6 +325,7 @@
         ${stub ? `<div class="stub">${stub}</div>` : ''}
       </div>`;
     host.__card = root.querySelector('.card');
+    host.__done = root.querySelector('.done-label');
     root.querySelector('.label').textContent = kind === 'none' ? t('extName') : from;
 
     const codeEl = root.querySelector('.code');
@@ -279,6 +358,14 @@
     if (autoHide) hideTimer = setTimeout(() => closeCard(), autoHide);
   }
 
+  // Le talon passe de « Inséré » à « Validé ».
+  function cardSubmitted() {
+    const label = host?.__done;
+    if (!label) return;
+    label.innerHTML = CHECK_SVG;
+    label.append(t('submitted'));
+  }
+
   // ---------- Dialogue avec le service worker ----------
 
   const send = async (msg) => {
@@ -298,11 +385,14 @@
     return list;
   }
 
-  async function insert(t, best) {
-    const ok = await fill(t, best.code);
+  async function insert(f, best) {
+    const since = Date.now();
+    const ok = await fill(f, best.code);
     if (ok) {
+      f.els.forEach((el) => filled.add(el));
       send({ type: 'used', id: best.id });
       showCard({ kind: 'done', code: best.code, from: best.from, autoHide: 5000 });
+      if (isCodeField(f) && (await autoSubmit(f, best.code, since))) cardSubmitted();
     } else {
       showCard({ kind: 'manual', code: best.code, from: best.from });
     }
@@ -316,6 +406,8 @@
   let timer = null;
   let offeredId = null;
   const filled = new WeakSet();
+  // On ne valide que le champ de code repéré sur la page, pas n'importe quel champ actif.
+  const isCodeField = (f) => same(f, target) || (f.els.length === 1 && scoreSingle(f.els[0]) >= 5);
 
   function stop() {
     clearTimeout(timer);
@@ -337,19 +429,9 @@
       offeredId = best.id;
       const t = target;
       if (res.autoFill && empty(t)) {
-        if (await insert(t, best)) {
-          t.els.forEach((el) => filled.add(el));
-          return; // fini pour ce champ
-        }
+        if (await insert(t, best)) return; // fini pour ce champ
       } else {
-        showCard({
-          kind: 'offer',
-          code: best.code,
-          from: best.from,
-          onInsert: async () => {
-            if (await insert(t, best)) t.els.forEach((el) => filled.add(el));
-          },
-        });
+        showCard({ kind: 'offer', code: best.code, from: best.from, onInsert: () => insert(t, best) });
       }
     }
     schedule();
@@ -394,9 +476,11 @@
     if (msg?.type === 'fill') {
       const t = focusedTarget();
       if (!t) return false;
+      const since = Date.now();
       fill(t, msg.code).then((ok) => {
         if (ok && msg.id) send({ type: 'used', id: msg.id });
         sendResponse({ ok });
+        if (ok && isCodeField(t)) autoSubmit(t, msg.code, since);
       });
       return true;
     }
